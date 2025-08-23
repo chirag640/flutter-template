@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Simple wrapper that calls platform-specific script
+ROOT_DIR=$(cd "$(dirname "$0")/.." && pwd)
+if [ -f "$ROOT_DIR/scripts/pre-commit" ]; then
+  "$ROOT_DIR/scripts/pre-commit"
+elif [ -f "$ROOT_DIR/scripts/pre-commit.bat" ]; then
+  # Windows users: run .bat using cmd
+  cmd /c "%ROOT_DIR%\\scripts\\pre-commit.bat"
+else
+  echo "No pre-commit script found"
+  exit 0
+fi

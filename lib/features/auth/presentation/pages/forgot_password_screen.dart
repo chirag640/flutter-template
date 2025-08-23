@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/widgets/adaptive_widgets.dart';
 import '../../../../core/widgets/responsive_widgets.dart';
 // Localization removed - using hard-coded English strings
@@ -96,7 +97,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           // Back to login
           Center(
             child: AdaptiveTextButton(
-              onPressed: () => Navigator.pushReplacementNamed(context, '/login'),
+              onPressed: () => context.goNamed('login'),
               child: const Text('Back to Login'),
             ),
           ),
@@ -132,7 +133,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         ),
         const SizedBox(height: 32),
         AdaptiveButton(
-          onPressed: () => Navigator.pushReplacementNamed(context, '/login'),
+    onPressed: () => context.goNamed('login'),
           child: const Text('Back to Login'),
         ),
         const SizedBox(height: 16),

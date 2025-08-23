@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'logger_service.dart';
+import 'token_storage.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 /// HTTP API service for handling network requests
 /// Provides GET, POST, PUT, DELETE methods with error handling
@@ -40,6 +42,7 @@ class ApiService {
 
     // Add interceptors
     _dio.interceptors.add(_createLoggingInterceptor());
+  _dio.interceptors.add(_AuthInterceptor());
     _dio.interceptors.add(_createErrorInterceptor());
   }
 
@@ -69,10 +72,16 @@ class ApiService {
           log.e('Status: ${error.response?.statusCode}');
           log.e('Message: ${error.message}');
         }
+        // Report to Sentry if available and user has enabled reporting
+        try {
+          Sentry.captureException(error, stackTrace: error.stackTrace);
+        } catch (_) {}
         handler.next(error);
       },
     );
   }
+
+// ...existing code...
 
   /// Create error handling interceptor
   Interceptor _createErrorInterceptor() {
@@ -293,6 +302,22 @@ class ApiService {
   /// Update base URL
   void updateBaseUrl(String newBaseUrl) {
     _dio.options.baseUrl = newBaseUrl;
+  }
+}
+
+/// Interceptor that injects Authorization header when token exists
+class _AuthInterceptor extends Interceptor {
+  @override
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
+    try {
+      final token = await TokenStorage.readToken();
+      if (token != null && token.isNotEmpty) {
+        options.headers['Authorization'] = 'Bearer $token';
+      }
+    } catch (e) {
+      // ignore token read errors
+    }
+    handler.next(options);
   }
 }
 

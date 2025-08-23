@@ -36,6 +36,10 @@ dependencies:
   
   # Navigation
   go_router: ^14.6.1
+
+  # Dynamic color (Android 12+)
+  dynamic_color: ^1.0.1
+  sentry_flutter: ^7.1.0
   
   # Form Validation
   form_validator: ^2.1.1

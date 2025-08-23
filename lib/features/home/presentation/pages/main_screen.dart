@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/providers/theme_provider.dart';
 import '../../../../core/widgets/adaptive_widgets.dart';
 import '../../../../core/widgets/responsive_widgets.dart';
@@ -175,14 +176,14 @@ class HomeTab extends StatelessWidget {
                     children: [
                       Expanded(
                         child: AdaptiveButton(
-                          onPressed: () => Navigator.pushNamed(context, '/login'),
+                          onPressed: () => context.goNamed('login'),
                           child: const Text('Go to Login'),
                         ),
                       ),
                       const SizedBox(width: 16),
                       Expanded(
                         child: AdaptiveButton(
-                          onPressed: () => Navigator.pushNamed(context, '/settings'),
+                          onPressed: () => context.goNamed('settings'),
                           child: const Text('Settings'),
                         ),
                       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/widgets/adaptive_widgets.dart';
 import '../../../../core/widgets/responsive_widgets.dart';
 
@@ -65,7 +66,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 const SizedBox(height: 12),
                 Center(
                   child: AdaptiveTextButton(
-                    onPressed: () => Navigator.pushReplacementNamed(context, '/login'),
+                    onPressed: () => context.goNamed('login'),
                     child: const Text('Already have an account? Log in'),
                   ),
                 ),
@@ -83,6 +84,6 @@ class _SignupScreenState extends State<SignupScreen> {
     await Future.delayed(const Duration(seconds: 2));
     if (!mounted) return;
     setState(() => _isLoading = false);
-    Navigator.pushReplacementNamed(context, '/');
+  context.goNamed('main');
   }
 }

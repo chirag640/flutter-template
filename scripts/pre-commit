@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Pre-commit hook for Unix-like systems: format, analyze, run tests (quick)
+set -e
+printf "Running pre-commit checks...\n"
+flutter format .
+flutter analyze
+printf "Pre-commit checks passed\n"

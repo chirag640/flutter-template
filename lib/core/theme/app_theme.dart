@@ -8,35 +8,16 @@ class AppTheme {
   AppTheme._();
 
   /// Light theme configuration
-  static ThemeData get lightTheme {
+  static ThemeData lightThemeFrom({ColorScheme? colorScheme}) {
+    final cs = colorScheme ?? ColorScheme.fromSeed(seedColor: AppColors.primary, brightness: Brightness.light);
+
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
       primarySwatch: AppColors.primarySwatch,
-      primaryColor: AppColors.primary,
-      scaffoldBackgroundColor: AppColors.lightBackground,
-      colorScheme: const ColorScheme.light(
-        primary: AppColors.primary,
-        primaryContainer: AppColors.primaryVariant,
-        secondary: AppColors.secondary,
-        secondaryContainer: AppColors.secondaryVariant,
-        tertiary: AppColors.accent,
-        tertiaryContainer: AppColors.accentVariant,
-        surface: AppColors.lightSurface,
-        surfaceContainer: AppColors.lightCard,
-        background: AppColors.lightBackground,
-        error: AppColors.error,
-        onPrimary: AppColors.white,
-        onSecondary: AppColors.white,
-        onTertiary: AppColors.white,
-        onSurface: AppColors.lightText,
-        onSurfaceVariant: AppColors.lightTextSecondary,
-        onBackground: AppColors.lightText,
-        onError: AppColors.white,
-        outline: AppColors.lightBorder,
-        outlineVariant: AppColors.lightDivider,
-        shadow: AppColors.lightShadow,
-      ),
+      primaryColor: cs.primary,
+      scaffoldBackgroundColor: cs.background,
+  colorScheme: cs,
       textTheme: AppFonts.getTextTheme(textColor: AppColors.lightText),
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.lightSurface,
@@ -160,35 +141,16 @@ class AppTheme {
   }
 
   /// Dark theme configuration
-  static ThemeData get darkTheme {
+  static ThemeData darkThemeFrom({ColorScheme? colorScheme}) {
+    final cs = colorScheme ?? ColorScheme.fromSeed(seedColor: AppColors.primary, brightness: Brightness.dark);
+
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
       primarySwatch: AppColors.primarySwatch,
-      primaryColor: AppColors.primary,
-      scaffoldBackgroundColor: AppColors.darkBackground,
-      colorScheme: const ColorScheme.dark(
-        primary: AppColors.primary,
-        primaryContainer: AppColors.primaryVariant,
-        secondary: AppColors.secondary,
-        secondaryContainer: AppColors.secondaryVariant,
-        tertiary: AppColors.accent,
-        tertiaryContainer: AppColors.accentVariant,
-        surface: AppColors.darkSurface,
-        surfaceContainer: AppColors.darkCard,
-        background: AppColors.darkBackground,
-        error: AppColors.error,
-        onPrimary: AppColors.white,
-        onSecondary: AppColors.white,
-        onTertiary: AppColors.white,
-        onSurface: AppColors.darkText,
-        onSurfaceVariant: AppColors.darkTextSecondary,
-        onBackground: AppColors.darkText,
-        onError: AppColors.white,
-        outline: AppColors.darkBorder,
-        outlineVariant: AppColors.darkDivider,
-        shadow: AppColors.darkShadow,
-      ),
+      primaryColor: cs.primary,
+      scaffoldBackgroundColor: cs.background,
+  colorScheme: cs,
       textTheme: AppFonts.getTextTheme(textColor: AppColors.darkText),
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.darkSurface,

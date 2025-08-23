@@ -27,9 +27,28 @@ class AppLogger {
     );
   }
 
+  /// Reconfigure logger with a minimum level. Call at runtime to change verbosity.
+  void setLevel(Level minLevel) {
+    _logger = Logger(
+      printer: PrettyPrinter(
+        methodCount: 2,
+        errorMethodCount: 8,
+        lineLength: 120,
+        colors: true,
+        printEmojis: true,
+        dateTimeFormat: DateTimeFormat.onlyTimeAndSinceStart,
+        excludePaths: ['package:flutter/'],
+      ),
+      filter: _LevelFilter(minLevel),
+    );
+  }
+
+  /// Current minimum logging level (derived from filter when possible)
+  Level get currentLevel => Logger.level;
+
   /// Log verbose message
   void v(dynamic message, [dynamic error, StackTrace? stackTrace]) {
-    _logger.t(message, error: error, stackTrace: stackTrace);
+  _logger.v(message, error: error, stackTrace: stackTrace);
   }
 
   /// Log debug message
@@ -70,4 +89,13 @@ class ProductionFilter extends LogFilter {
     // In release mode, only show warnings and errors
     return event.level.index >= Level.warning.index;
   }
+}
+
+/// Simple level-based filter to allow runtime reconfiguration
+class _LevelFilter extends LogFilter {
+  final Level minLevel;
+  _LevelFilter(this.minLevel);
+
+  @override
+  bool shouldLog(LogEvent event) => event.level.index >= minLevel.index;
 }

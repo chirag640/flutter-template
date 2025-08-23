@@ -1,22 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sizer/sizer.dart';
+import 'package:dynamic_color/dynamic_color.dart';
 import 'package:provider/provider.dart';
 
 // Core imports
 import 'core/providers/theme_provider.dart';
 import 'core/services/logger_service.dart';
 import 'core/services/api_service.dart';
+import 'core/services/error_reporting.dart';
 import 'core/theme/app_theme.dart';
 
 // Demo screen
 import 'screens/adaptive_widgets_demo.dart';
+import 'routes/go_app_routes.dart';
 // Localization removed - using hard-coded English strings
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // Initialize services
+  // Initialize services (including optional error reporting)
   await _initializeServices();
   
   // Set system UI overlay style
@@ -37,6 +40,12 @@ Future<void> _initializeServices() async {
     // Initialize API service
     ApiService().initialize();
     log.i("🌐 API service initialized");
+    
+    // Initialize error reporting (Sentry) in a guarded runner
+    await ErrorReporting.initialize(appRunner: () async {
+      // nothing special here; app runner will continue to run after initialization
+    });
+    log.i("📡 Error reporting initialized (if enabled)");
     
   } catch (e, stackTrace) {
     log.e("❌ Failed to initialize services", e, stackTrace);
@@ -80,29 +89,34 @@ class MyApp extends StatelessWidget {
                   home: const SplashScreen(),
                 );
               }
+              return DynamicColorBuilder(
+                builder: (ColorScheme? lightDynamic, ColorScheme? darkDynamic) {
+                  final light = AppTheme.lightThemeFrom(colorScheme: lightDynamic);
+                  final dark = AppTheme.darkThemeFrom(colorScheme: darkDynamic);
 
-              return MaterialApp(
-                debugShowCheckedModeBanner: false,
-                title: 'Flutter Setup Template',
-                
-                // Theme configuration
-                theme: AppTheme.lightTheme,
-                darkTheme: AppTheme.darkTheme,
-                themeMode: themeProvider.themeMode,
-                // Localization removed
+                  return MaterialApp.router(
+                    debugShowCheckedModeBanner: false,
+                    title: 'Flutter Setup Template',
 
-                // Navigation configuration
-                home: const AdaptiveWidgetsDemo(), // Changed to show demo directly
-                // initialRoute: AppRoutes.main,
-                // onGenerateRoute: AppRoutes.generateRoute,
-                
-                // Global app configuration
-                builder: (context, child) {
-                  return MediaQuery(
-                    data: MediaQuery.of(context).copyWith(
-                      textScaler: TextScaler.linear(1.0), // Prevent text scaling issues
-                    ),
-                    child: child!,
+                    // Theme configuration (supports dynamic color on Android 12+)
+                    theme: light,
+                    darkTheme: dark,
+                    themeMode: themeProvider.themeMode,
+
+                    // Navigation configuration (GoRouter)
+                    routerConfig: appRouter,
+                    // initialRoute: AppRoutes.main,
+                    // onGenerateRoute: AppRoutes.generateRoute,
+
+                    // Global app configuration
+                    builder: (context, child) {
+                      return MediaQuery(
+                        data: MediaQuery.of(context).copyWith(
+                          textScaler: TextScaler.linear(1.0), // Prevent text scaling issues
+                        ),
+                        child: child!,
+                      );
+                    },
                   );
                 },
               );

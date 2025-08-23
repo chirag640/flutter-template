@@ -243,6 +243,21 @@ flutter test
 - Keep providers focused on single responsibility
 - Use Consumer widgets for targeted rebuilds
 
+### Git hooks (optional)
+
+This template includes a pre-commit script to run `flutter format` and `flutter analyze` before commits. To enable it locally:
+
+On Unix/macOS:
+
+1. chmod +x .githooks/pre-commit
+2. git config core.hooksPath .githooks
+
+On Windows (cmd):
+
+1. git config core.hooksPath .githooks
+
+The hook will call `scripts/pre-commit` (Unix) or `scripts/pre-commit.bat` (Windows).
+
 ### Theming
 - Use theme-aware colors and text styles
 - Test both light and dark themes
